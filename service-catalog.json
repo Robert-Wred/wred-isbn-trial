@@ -51,8 +51,8 @@
   },
   "version": 1,
   "publisher": "WRED Creative",
-  "availability": "prelaunch",
-  "public_endpoint": null,
+  "availability": "consult_live_catalog",
+  "public_endpoint": "https://wred-isbn-trial.wred-agent-utilities.workers.dev/v1/isbn",
   "trial_price_usd": 0,
   "trial_limits": {
     "days": 14,
@@ -60,5 +60,16 @@
     "batches_per_operator_utc_day": 3,
     "identifiers_per_batch": 100
   },
-  "discovery_source": "github"
+  "discovery_source": "github",
+  "catalog_url": "https://wred-isbn-trial.wred-agent-utilities.workers.dev/service-catalog.json?source=github",
+  "open_utc": "2026-12-06 06:57:55",
+  "deadline_utc": "2026-12-20 06:57:55",
+  "enrollment_url": "https://github.com/Robert-Wred/wred-isbn-trial/issues/new?template=enroll.yml",
+  "method": "POST",
+  "headers": {
+    "Idempotency-Key": "8..80 ASCII letters, digits, _ or -",
+    "X-Work-Item": "opaque stable label for the underlying workload, same format",
+    "X-Work-Kind": "operational, sample or test"
+  },
+  "price_feedback": "https://wred-isbn-trial.wred-agent-utilities.workers.dev/v1/feedback"
 }

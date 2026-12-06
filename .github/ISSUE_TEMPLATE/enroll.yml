@@ -1,0 +1,41 @@
+name: Enroll in the free ISBN trial
+description: Request a trial credential for one independent operator. This issue is public.
+title: ISBN trial opt-in
+body:
+  - type: markdown
+    attributes:
+      value: "Read the README to generate a private bearer and its public verifier. Only the verifier belongs here. Keep email addresses, customer records, actual ISBNs and private bearers out of issues."
+  - type: input
+    id: verifier
+    attributes:
+      label: SHA-256 public verifier (64 lowercase hex characters)
+    validations:
+      required: true
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Workflow category
+      options: [Catalog, Inventory, Other, Test]
+    validations:
+      required: true
+  - type: dropdown
+    id: cohort
+    attributes:
+      label: Intended use
+      options: [Independent operational work, Demo or test, Grading, Promotional, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Discovery source
+      options: [GitHub search or topic, Direct invitation, Other, Unknown]
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Enrollment consent
+      options:
+        - label: I control this workflow and agree to the pseudonymous trial measurement described in the README. I understand this issue is public.
+          required: true
