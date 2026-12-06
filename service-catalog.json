@@ -1,0 +1,64 @@
+{
+  "id": "isbn",
+  "capability": "Check ISBN checksums and convert eligible ISBN-10 and ISBN-13 forms in ordered batches.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "identifiers": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "identifiers"
+    ],
+    "additionalProperties": false
+  },
+  "example_input": {
+    "identifiers": [
+      "0-306-40615-2",
+      "9791090636071"
+    ]
+  },
+  "result_fields": [
+    "rows[].status",
+    "rows[].isbn10",
+    "rows[].isbn13"
+  ],
+  "row_status_values": [
+    "checksum_ok",
+    "bad_checksum",
+    "invalid_format",
+    "unsupported_prefix"
+  ],
+  "provenance": [
+    "https://www.loc.gov/programs/preassigned-control-number/isbn-converter/",
+    "https://www.loc.gov/marc/bibliographic/bd020.html"
+  ],
+  "limitations": [
+    "Checksum only. No assignment, edition or hyphenation range verification. ISBN-13 starting with 979 has no ISBN-10 equivalent. Maximum 40 characters per identifier.",
+    "979-0 is reserved for music identifiers and is excluded."
+  ],
+  "pricing_hypothesis": {
+    "currency": "USD",
+    "amount": 1,
+    "per": "100 calls (up to 100 rows per call)",
+    "charging_enabled": false
+  },
+  "version": 1,
+  "publisher": "WRED Creative",
+  "availability": "prelaunch",
+  "public_endpoint": null,
+  "trial_price_usd": 0,
+  "trial_limits": {
+    "days": 14,
+    "total_admitted_batches": 100,
+    "batches_per_operator_utc_day": 3,
+    "identifiers_per_batch": 100
+  },
+  "discovery_source": "github"
+}
