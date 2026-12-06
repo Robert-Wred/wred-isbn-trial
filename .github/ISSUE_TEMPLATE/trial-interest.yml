@@ -1,0 +1,35 @@
+name: Register interest in the free ISBN trial
+description: For independent operators evaluating a recurring catalog or inventory workflow.
+title: "ISBN trial interest"
+body:
+  - type: markdown
+    attributes:
+      value: "This issue and your GitHub username are public. Do not post names of clients, account details, ISBN feeds, credentials, or access tokens. The hosted trial is pending. Interest does not enroll or charge you."
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Workflow
+      options: [Book catalog import, Inventory reconciliation, Other, Evaluation only]
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: How did you discover this trial?
+      options: [GitHub search or topic, Direct invitation, Other, Prefer not to say]
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: Expected frequency for distinct operational batches
+      options: [Daily, Weekly, Monthly, Occasional, Unknown]
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: I understand this submission is public and agree to WRED recording an anonymous interest count.
+          required: true
